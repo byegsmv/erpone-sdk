@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erpone SDK</title>
+  <meta name="description" content="Open-source TypeScript SDK for the Erpone.az ERP.">
+  <meta name="author" content="Elgun Gasimov">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Erpone SDK</a>
+    <nav><a href="#modules">Modules</a><a href="https://github.com/byegsmv/erpone-sdk">GitHub</a><a href="https://erpone.az">Erpone.az</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Azerbaijani business rules, as typed code</h1>
+        <p>TypeScript client for the Erpone.az ERP. SİMA signatures, EKTİS subsidies and approval-first AI, with no runtime dependencies.</p>
+        <a class="button" href="https://github.com/byegsmv/erpone-sdk#readme">Read the documentation</a>
+      </div>
+      <pre tabindex="0" aria-label="Signing example"><code>import { Erpone } from '@erpone/sdk';
+
+const erp = new Erpone({
+  apiKey: process.env.ERPONE_API_KEY,
+});
+
+await erp.signatures.share('INVOICE', invoiceId, {
+  party: 'buyer',
+  phone,
+});
+
+const { buyer } = await erp.signatures
+  .waitUntilSigned('INVOICE', invoiceId, {
+    until: 'buyer',
+  });</code></pre>
+    </section>
+    <section id="modules">
+      <h2>Modules</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Modules">
+        <table>
+          <thead><tr><th scope="col">Module</th><th scope="col">What it does</th><th scope="col">Key scope</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><code>signatures</code></th><td>SİMA biometric e-signature on invoices, payments, transfers, orders and returns, for seller and buyer separately.</td><td class="scope">DOCUMENTS</td></tr>
+          <tr><th scope="row"><code>formalDocuments</code></th><td>Contracts and acts signed by 2–20 companies, sole proprietors or citizens, each bound to a FİN.</td><td class="scope">DOCUMENTS</td></tr>
+          <tr><th scope="row"><code>verification</code></th><td>Public authenticity check of a document by number or hash.</td><td class="scope">—</td></tr>
+          <tr><th scope="row"><code>assistant</code></th><td>Azerbaijani commands become a plan that runs step by step after approval.</td><td class="scope">AI_ENGINE</td></tr>
+          <tr><th scope="row"><code>agents</code></th><td>Stock, finance, sales and pricing agents that propose; people decide.</td><td class="scope">AI_ENGINE</td></tr>
+          <tr><th scope="row"><code>automation</code></th><td>Scheduled, event-driven and webhook workflows with a dry run.</td><td class="scope">AI_ENGINE</td></tr>
+          <tr><th scope="row"><code>orders</code></th><td>Stock check, invoice, delivery and payment in one flow, with exact shortages when it stops.</td><td class="scope">INVOICES</td></tr>
+          <tr><th scope="row"><code>subsidies</code></th><td>EKTİS farm subsidies split into 25% cash and 75% restricted funds.</td><td class="scope">AGRO_SUBSIDY</td></tr>
+          <tr><th scope="row"><code>depositActs</code></th><td>Handover acts with separate giver and receiver confirmation.</td><td class="scope">DEPOSITS</td></tr>
+          <tr><th scope="row"><code>network</code></th><td>Shipments, acceptance, returns, stock and sales across a store network.</td><td class="scope">STORE_NETWORK</td></tr>
+          <tr><th scope="row"><code>inventory</code></th><td>Offline-safe stock counts, and transfers that become approval requests.</td><td class="scope">INVENTORY</td></tr>
+          <tr><th scope="row"><code>analytics</code></th><td>Sales forecast, stock-out dates, customer payment risk and margin.</td><td class="scope">BI</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Built for money and documents</h2>
+      <dl>
+        <div><dt>Duplicate-safe writes</dt><dd>Orders, invoices, payments and stock counts are retried with one stable key. Every other write runs once.</dd></div>
+        <div><dt>Approval before change</dt><dd>The assistant returns a plan. Nothing in it runs until your code approves the step.</dd></div>
+        <div><dt>Keys stay on the server</dt><dd>The client refuses browsers, plain HTTP, unknown hosts and redirects.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer>MIT © 2026 Elgun Gasimov</footer>
+</body>
+</html>

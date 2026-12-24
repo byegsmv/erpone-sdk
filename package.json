@@ -1,0 +1,26 @@
+{
+  "name": "@erpone/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for the Erpone.az ERP: SİMA e-signatures, order flow, approval-first AI, store networks, agro subsidies and analytics.",
+  "author": "Elgun Gasimov",
+  "license": "MIT",
+  "homepage": "https://github.com/byegsmv/erpone-sdk#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/byegsmv/erpone-sdk.git" },
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=20.19" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "README.az.md", "SECURITY.md", "LICENSE"],
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/http.test.mjs",
+    "test:integration": "npm run build && node --test test/integration/live.test.mjs",
+    "leak-check": "node scripts/leak-check.mjs",
+    "prepack": "npm run build && npm run leak-check"
+  },
+  "keywords": ["erp", "azerbaijan", "sima", "e-signature", "invoice", "inventory", "agriculture", "typescript", "sdk"],
+  "devDependencies": { "@types/node": "^22.10.0", "typescript": "^5.7.0" }
+}
